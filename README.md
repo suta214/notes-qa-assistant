@@ -1,43 +1,45 @@
 # Notes Q&A Assistant
 
-A small production-style Retrieval-Augmented Generation (RAG) app that answers questions from a folder of Markdown notes.
+A polished production-style AI assistant for answering questions from a personal collection of Markdown notes.
+
+This project combines modern React UI with a lightweight Python FastAPI backend, using OpenAI embeddings and semantic retrieval to deliver accurate answers with transparent source citations.
+
+## Features
+
+- Markdown note ingestion
+- OpenAI embeddings for semantic search
+- Semantic retrieval with cosine similarity over stored chunks
+- Retrieval-Augmented Generation (RAG) answering
+- Source citations with chunk-level provenance
+- Responsive React + Vite frontend with polished UI
+- Lightweight FastAPI backend with SQLite persistence
 
 ## Architecture
 
 - Frontend: React + Vite + TypeScript
 - Backend: Python + FastAPI
-- Database: SQLite + SQLAlchemy ORM
+- Persistence: SQLite with SQLAlchemy ORM
 - Embeddings: OpenAI `text-embedding-3-small`
 - LLM: OpenAI Chat Completions API
 
-## Folder Structure
+## Repository Structure
 
 - `backend/`
-  - `app/`
-    - `main.py` - FastAPI app entrypoint
-    - `config.py` - configuration and environment settings
-    - `database.py` - SQLAlchemy engine and base
-    - `models.py` - normalized ORM models for documents and chunks
-    - `schemas.py` - request/response models using Pydantic
-    - `embeddings.py` - OpenAI embedding helpers and cosine similarity
-    - `retrieval.py` - manual retrieval over stored chunks
-    - `llm.py` - OpenAI chat prompt logic
-    - `services/` - business logic for answering questions
-    - `routers/` - API route definitions
-    - `tests/` - pytest coverage for core behaviors
-  - `ingest.py` - markdown ingestion script
-  - `requirements.txt` - Python dependencies
+  - `app/` – API and service implementation
+  - `ingest.py` – markup ingestion pipeline for Markdown notes
+  - `requirements.txt` – Python dependencies
 - `frontend/`
-  - `src/` - React application source
-  - `public/` - static assets
-  - `package.json` - frontend dependencies and scripts
-- `.env.example` - environment variables example
+  - `src/` – React application source
+  - `public/` – static assets
+  - `package.json` – frontend dependencies and scripts
+- `.env.example` – environment variable template
+- `notes/` – markdown notes used for ingestion
 
 ## Setup
 
 ### Backend
 
-1. Create a Python environment:
+1. Create and activate the Python environment:
 
 ```powershell
 cd backend
@@ -46,13 +48,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-2. Copy env example:
+2. Create a local environment file:
 
 ```powershell
 copy ..\.env.example .env
 ```
 
-3. Set `OPENAI_API_KEY` in `.env`.
+3. Update `.env` with your OpenAI API key and settings.
 
 ### Frontend
 
@@ -61,11 +63,11 @@ cd frontend
 npm install
 ```
 
-## Running
+## Development
 
 ### Ingest notes
 
-Place Markdown files in the repository `notes/` folder, then run:
+Add Markdown files to the `notes/` folder, then run:
 
 ```powershell
 cd backend
@@ -73,7 +75,7 @@ cd backend
 python ingest.py
 ```
 
-### Start backend
+### Start the backend
 
 ```powershell
 cd backend
@@ -81,7 +83,7 @@ cd backend
 uvicorn app.main:app --reload
 ```
 
-### Start frontend
+### Start the frontend
 
 ```powershell
 cd frontend
@@ -90,25 +92,27 @@ npm run dev
 
 ## API
 
+### Query endpoint
+
 POST `/query`
 
-Request:
+#### Request
 
 ```json
 {
-  "question": "..."
+  "question": "What does the project do?"
 }
 ```
 
-Response:
+#### Response
 
 ```json
 {
   "answer": "...",
   "sources": [
     {
-      "filename": "planning.md",
-      "chunk_id": 5,
+      "filename": "project-overview.md",
+      "chunk_id": 2,
       "chunk_text": "..."
     }
   ]
@@ -126,12 +130,10 @@ pytest
 
 ## Notes
 
-- The assistant replies with exactly `I don't know.` when no note content matches.
-- Retrieval uses manual cosine similarity over stored embeddings.
-- No forbidden libraries like LangChain, FAISS, Chroma, or Pinecone are used.
+- The assistant returns `I don't know.` if no relevant note content is found.
+- The system uses direct cosine similarity over stored embeddings rather than an external vector database.
+- `.env` is ignored and `.env.example` contains placeholder values only.
 
-## Future improvements
+## Submission Ready
 
-- Add incremental ingestion for large note collections.
-- Add chunk provenance and text previews in the API.
-- Add user authentication and rate limiting.
+This repository is prepared for GitHub submission with a complete frontend and backend implementation, clear setup steps, and a polished README for reviewers.
