@@ -1,3 +1,4 @@
+import { BookOpen, ExternalLink } from "lucide-react"
 import type { AnswerSource } from "../types"
 
 interface Props {
@@ -9,20 +10,39 @@ interface Props {
 export function AnswerCard({ answer, sources, onOpenSource }: Props) {
   return (
     <section className="answer-card">
-      <h2>Answer</h2>
-      <p>{answer}</p>
+      <div className="answer-card-header">
+        <div>
+          <p className="panel-eyebrow">AI answer</p>
+          <h2>Response</h2>
+        </div>
+        <div className="answer-icon">
+          <BookOpen size={20} />
+        </div>
+      </div>
+
+      <div className="answer-body">
+        <p>{answer}</p>
+      </div>
+
       {sources.length > 0 && (
         <div className="sources">
-          <h3>Sources</h3>
-          <ul>
+          <div className="sources-title">
+            <p className="panel-eyebrow">Sources</p>
+            <ExternalLink size={16} />
+          </div>
+          <div className="source-grid">
             {sources.map((source) => (
-              <li key={`${source.filename}-${source.chunk_id}`}>
-                <button type="button" onClick={() => onOpenSource(source)}>
-                  {source.filename} (chunk {source.chunk_id})
-                </button>
-              </li>
+              <button
+                key={`${source.filename}-${source.chunk_id}`}
+                type="button"
+                className="source-badge"
+                onClick={() => onOpenSource(source)}
+              >
+                <span>{source.filename}</span>
+                <small>Chunk {source.chunk_id}</small>
+              </button>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </section>
