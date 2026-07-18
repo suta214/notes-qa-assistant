@@ -1,0 +1,19 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/*.py[cod]
+backend/*.pyo
+backend/notes.db
+backend/*.sqlite3
+**/__pycache__/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Env files
+.env
+*.env
+
+# VS Code
+.vscode/
